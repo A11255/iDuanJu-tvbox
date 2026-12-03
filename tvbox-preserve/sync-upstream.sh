@@ -56,6 +56,7 @@ cmd_restore() {
   git rev-parse -q --verify "refs/tags/$BASELINE_TAG" >/dev/null || { echo "错误：未初始化，先运行 init"; exit 1; }
   local restored=0 missing=0 f
   while IFS= read -r f; do
+    f="${f%$'\r'}"
     [ -n "$f" ] || continue
     if git cat-file -e "$BASELINE_TAG:$f" 2>/dev/null; then
       git checkout "$BASELINE_TAG" -- "$f"
@@ -73,12 +74,14 @@ cmd_verify() {
   local missing=0 unwired=0 f
   echo "--- 本体文件完整性 ---"
   while IFS= read -r f; do
+    f="${f%$'\r'}"
     [ -n "$f" ] || continue
     [ -e "$f" ] || { echo "缺失: $f"; missing=$((missing + 1)); }
   done < "$CORE_LIST"
   echo "缺失合计: $missing"
   echo "--- 核心接线点 ---"
   while IFS= read -r f; do
+    f="${f%$'\r'}"
     [ -n "$f" ] || continue
     [ -f "$f" ] || { echo "文件不存在: $f"; unwired=$((unwired + 1)); continue; }
     if ! grep -qiE 'tvbox|maccms|catvod|drpy' "$f"; then
@@ -95,7 +98,10 @@ cmd_sync() {
   git rev-parse -q --verify "refs/tags/$BASELINE_TAG" >/dev/null || { echo "错误：未初始化，先运行 init"; exit 1; }
 
   echo "[1/5] 取回上游"
-  git fetch upstream main
+  if ! timeout 90 git fetch upstream main; then
+    echo "警告：fetch 失败（网络问题），使用已缓存的 upstream/main 继续。"
+    echo "当前缓存: $(git rev-parse upstream/main)"
+  fi
 
   echo "[2/5] 快进镜像分支"
   git checkout "$MIRROR_BRANCH"

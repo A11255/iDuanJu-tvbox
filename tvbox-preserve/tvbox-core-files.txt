@@ -1,4 +1,3 @@
-"shared/tvbox/js/lib/\346\250\241\346\235\277.js"
 STV/TVBox/Engine/Catchup.swift
 STV/TVBox/Engine/Epg.swift
 STV/TVBox/Engine/LenientJson.swift
@@ -124,6 +123,7 @@ shared/tvbox/js/lib/pako.min.js
 shared/tvbox/js/lib/similarity.js
 shared/tvbox/js/lib/underscore-esm.min.js
 shared/tvbox/js/lib/uri.min.js
+shared/tvbox/js/lib/模板.js
 shared/tvbox/py/README.md
 shared/tvbox/py/base/__init__.py
 shared/tvbox/py/base/localProxy.py
@@ -233,3 +233,6 @@ shared/tvbox/py/ios_site/urllib3/util/retry.py
 shared/tvbox/py/ios_site/urllib3/util/ssl_.py
 shared/tvbox/py/ios_site/urllib3/util/timeout.py
 shared/tvbox/py/ios_site/urllib3/util/url.py
+tvbox-preserve/sync-upstream.sh
+tvbox-preserve/tvbox-core-files.txt
+tvbox-preserve/tvbox-wiring-files.txt
