@@ -233,6 +233,3 @@ shared/tvbox/py/ios_site/urllib3/util/retry.py
 shared/tvbox/py/ios_site/urllib3/util/ssl_.py
 shared/tvbox/py/ios_site/urllib3/util/timeout.py
 shared/tvbox/py/ios_site/urllib3/util/url.py
-tvbox-preserve/sync-upstream.sh
-tvbox-preserve/tvbox-core-files.txt
-tvbox-preserve/tvbox-wiring-files.txt
